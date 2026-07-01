@@ -3,75 +3,94 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>재미있는 그림들</title>
+<title>Kim Hyunn Khan Gallery</title>
 
 <style>
-    *{
-        margin:0;
-        padding:0;
-        box-sizing:border-box;
-    }
 
-    body{
-        background-color:skyblue;
-        font-family:Arial, sans-serif;
-    }
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
 
-    /* 전체 화면 */
-    .container{
-        width:100vw;
-        height:100vh;
-        border:8px solid red;
-        display:flex;
-        flex-direction:column;
-    }
+body{
+    background:skyblue;
+    font-family:Arial, Helvetica, sans-serif;
+}
 
-    /* 상단 제목 */
-    .header{
-        text-align:center;
-        font-family:"궁서", "궁서체", "Gungsuh", serif;
-        font-size:48px;
-        font-weight:bold;
-        color:navy;
-        padding:25px 0;
-        text-shadow:2px 2px 4px white;
-    }
+/* 전체 화면 */
+.container{
+    width:100vw;
+    height:100vh;
+    border:8px solid red;
+    display:flex;
+    flex-direction:column;
+}
 
-    /* 이미지 영역 */
-    .gallery{
-        flex:1;
-        display:flex;
-        justify-content:center;
-        align-items:center;
-        gap:40px;
-        padding:20px;
-        flex-wrap:wrap;
-    }
+/* 이미지 영역 */
+.image-area{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
 
-    /* 이미지 */
-    .gallery img{
-        width:280px;
-        height:auto;
-        border:5px solid white;
-        border-radius:15px;
-        box-shadow:0 0 15px rgba(0,0,0,0.4);
-        transition:transform 0.3s;
-    }
+.image-area img{
+    max-width:85%;
+    max-height:70vh;
+    border:5px solid white;
+    border-radius:15px;
+    box-shadow:0 0 20px rgba(0,0,0,.35);
+}
 
-    .gallery img:hover{
-        transform:scale(1.05);
-    }
+/* 버튼 영역 */
+.button-area{
+    text-align:center;
+    margin-bottom:15px;
+}
 
-    /* 하단 이름 */
-    .footer{
-        text-align:center;
-        font-size:34px;
-        font-weight:bold;
-        color:green;
-        padding:20px;
-        text-shadow:2px 2px 3px white;
-    }
+/* 버튼 */
+button{
+    background:#1976D2;
+    color:white;
+    border:none;
+    border-radius:10px;
+    padding:14px 30px;
+    margin:0 10px;
+    font-size:20px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#0D47A1;
+    transform:scale(1.05);
+}
+
+/* 하단 이름 */
+.footer{
+    text-align:center;
+    font-size:34px;
+    font-weight:bold;
+    color:green;
+    padding:20px;
+    text-shadow:2px 2px 3px white;
+}
+
 </style>
+
+<script>
+
+function showImage(fileName){
+
+    document.getElementById("mainImage").src =
+    "https://raw.githubusercontent.com/kimhyunnkhan-web/AX/main/" + fileName;
+
+}
+
+</script>
 
 </head>
 
@@ -79,23 +98,33 @@
 
 <div class="container">
 
-    <!-- 상단 제목 -->
-    <div class="header">
-        재미있는 그림들
-    </div>
+    <!-- 초기 화면 -->
+    <div class="image-area">
 
-    <!-- 가운데 이미지 -->
-    <div class="gallery">
-
-        <img src="https://raw.githubusercontent.com/kimhyunnkhan-web/AX/main/2.png" alt="2.png">
-
-        <img src="https://raw.githubusercontent.com/kimhyunnkhan-web/AX/main/3.png" alt="3.png">
-
-        <img src="https://raw.githubusercontent.com/kimhyunnkhan-web/AX/main/4.png" alt="4.png">
+        <img id="mainImage"
+             src="https://raw.githubusercontent.com/kimhyunnkhan-web/AX/main/1.png"
+             alt="풍경 사진">
 
     </div>
 
-    <!-- 하단 이름 -->
+    <!-- 버튼 -->
+    <div class="button-area">
+
+        <button onclick="showImage('4.png')">
+            버튼1
+        </button>
+
+        <button onclick="showImage('5.png')">
+            버튼2
+        </button>
+
+        <button onclick="showImage('6.png')">
+            버튼3
+        </button>
+
+    </div>
+
+    <!-- 이름 -->
     <div class="footer">
         kim hyunn khan
     </div>
